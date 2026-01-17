@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Ôn Tập Nghiên Cứu Khoa Học</title>
+    <style>
+        body { font-family: Arial, sans-serif; line-height: 1.6; background: #eef2f3; padding: 20px; }
+        .container { max-width: 800px; margin: auto; background: #fff; padding: 20px; border-radius: 8px; box-shadow: 0 0 10px rgba(0,0,0,0.1); }
+        h1 { text-align: center; color: #2c3e50; }
+        .question { margin-bottom: 20px; padding: 15px; border-bottom: 1px solid #eee; }
+        .options { margin-left: 20px; }
+        .options label { display: block; margin: 5px 0; cursor: pointer; }
+        button { display: block; width: 100%; padding: 15px; background: #27ae60; color: #fff; border: none; border-radius: 5px; font-size: 1.1em; cursor: pointer; }
+        #resultArea { margin-top: 20px; display: none; padding: 20px; border-radius: 5px; }
+        .wrong-item { color: #c0392b; margin-bottom: 10px; padding: 5px; border-left: 3px solid #e74c3c; }
+        .advice { background: #d1ecf1; padding: 15px; border-radius: 5px; margin-top: 10px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>TRẮC NGHIỆM ÔN TẬP NCKH</h1>
+        <div id="quiz-container"></div>
+        <button onclick="calculateScore()">Nộp bài & Xem kết quả</button>
+        
+        <div id="resultArea">
+            <h2 id="scoreHeader"></h2>
+            <div id="advice" class="advice"></div>
+            <h3>Các nội dung bạn cần lưu ý sửa lại:</h3>
+            <div id="errorSummary"></div>
+        </div>
+    </div>
+
+    <script>
+        const questions = [
+            { q: "Mục tiêu chính của thử nghiệm lâm sàng là:", a: "Đánh giá hiệu quả và độ an toàn của thuốc, thiết bị y tế", options: ["Khảo sát tình trạng sức khỏe cộng đồng", "Đánh giá hiệu quả và độ an toàn của thuốc, thiết bị y tế", "Phát triển chương trình giáo dục", "Thử nghiệm trên động vật"] },
+            { q: "Khoảng trống nghiên cứu là:", a: "Những vấn đề chưa được khám phá trong nghiên cứu", options: ["Kết quả nghiên cứu chưa công bố", "Những vấn đề chưa được khám phá trong nghiên cứu", "Kết luận của một nghiên cứu", "Tài liệu nghiên cứu cũ"] },
+            { q: "Một nghiên cứu không thể tiến hành nếu vi phạm:", a: "Vấn đề đạo đức", options: ["Tính khả thi", "Vấn đề đạo đức", "Tính lặp lại", "Tính ứng dụng"] },
+            { q: "Mục tiêu nghiên cứu cần phải:", a: "Đo lường được và cụ thể", options: ["Mơ hồ và không rõ ràng", "Đo lường được và cụ thể", "Không có thời gian cụ thể", "Chỉ phản ánh ý kiến cá nhân"] },
+            { q: "Biến định tính là:", a: "Biến không có giá trị số, thường mô tả đặc điểm", options: ["Biến có giá trị số", "Biến không có giá trị số, thường mô tả đặc điểm", "Biến có thể đo đếm được", "Biến lấy giá trị liên tục"] }
+            // Lưu ý: Bạn có thể copy thêm các câu hỏi khác từ tài liệu vào đây theo cấu trúc trên.
+        ];
+
+        function renderQuiz() {
+            const container = document.getElementById('quiz-container');
+            questions.forEach((item, index) => {
+                let html = `<div class="question"><p><strong>Câu ${index + 1}: ${item.q}</strong></p><div class="options">`;
+                item.options.forEach(opt => {
+                    html += `<label><input type="radio" name="q${index}" value="${opt}"> ${opt}</label>`;
+                });
+                html += `</div></div>`;
+                container.innerHTML += html;
+            });
+        }
+
+        function calculateScore() {
+            let score = 0;
+            let errorHtml = "";
+            questions.forEach((item, index) => {
+                const selected = document.querySelector(`input[name="q${index}"]:checked`);
+                if (selected && selected.value === item.a) {
+                    score++;
+                } else {
+                    errorHtml += `<div class="wrong-item"><strong>Câu ${index+1}:</strong> Bạn chọn sai. <br> 💡 <em>Đúng là: ${item.a}</em></div>`;
+                }
+            });
+
+            document.getElementById('resultArea').style.display = 'block';
+            document.getElementById('scoreHeader').innerText = `Kết quả: ${score}/${questions.length}`;
+            document.getElementById('errorSummary').innerHTML = errorHtml || "<p>Chúc mừng! Bạn đúng 100%.</p>";
+            
+            let adviceText = "";
+            const rate = score / questions.length;
+            if(rate >= 0.8) adviceText = "Lời khuyên: Bạn nắm bài rất tốt! Hãy tiếp tục duy trì.";
+            else if(rate >= 0.5) adviceText = "Lời khuyên: Bạn có kiến thức nền nhưng cần đọc kỹ phần phương pháp và biến số.";
+            else adviceText = "Lời khuyên: Bạn nên xem lại toàn bộ các khái niệm cơ bản và đạo đức nghiên cứu.";
+            document.getElementById('advice').innerText = adviceText;
+            window.scrollTo(0, document.body.scrollHeight);
+        }
+        renderQuiz();
+    </script>
+</body>
+</html>
